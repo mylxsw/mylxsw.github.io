@@ -7,21 +7,21 @@ export default function Hero() {
     <section className="hero">
       <div className="wrap">
         <a className="pill" href="#products">
-          <b>New</b> Meet Typeflux, AI voice input for every Mac app →
+          <b>New</b> Meet Typeflux &amp; Foliarc — local-first AI tools for Mac and deep reading →
         </a>
         <h1>
-          AI that does the <span className="serif">busywork</span> for you
+          Local-first AI tools that do the <span className="serif">busywork</span> for you
         </h1>
         <p className="lede">
-          Gulu AI builds productivity tools that bring AI into the apps you already use. You spend
-          less time switching and copy-pasting, and more time on work that matters.
+          Gulu AI builds open-source and local-first productivity tools that bring AI into the apps
+          you already use — across Mac, mobile, desktop, and server.
         </p>
         <div className="cta">
           <a className="btn btn-light" href="#products">
             Explore products <ArrowRight />
           </a>
-          <a className="btn" href="#approach">
-            How we build
+          <a className="btn" href="/about/">
+            About Gulu AI
           </a>
         </div>
         <WorkspaceDemo />

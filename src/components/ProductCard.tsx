@@ -24,7 +24,7 @@ export default function ProductCard({ product, wide }: Props) {
       <div className="body">
         <div className="top">
           <span className="logo">
-            {product.logo ? <img src={product.logo} alt="" /> : product.monogram}
+            {product.logo ? <img src={product.logo} alt={`${product.name} logo`} /> : product.monogram}
           </span>
           <span className={product.featured ? 'tag live' : 'tag'}>{product.tag}</span>
         </div>

@@ -14,9 +14,8 @@ export default function Products() {
           <p>Each Gulu product does one job well, and fits into the tools you already have open.</p>
         </div>
         <div className="products">
-          {products.map((product, i) => (
-            // After the featured card and the two beside it, remaining cards share a row.
-            <ProductCard key={product.slug} product={product} wide={!product.featured && i >= 3} />
+          {products.map((product) => (
+            <ProductCard key={product.slug} product={product} />
           ))}
         </div>
       </div>

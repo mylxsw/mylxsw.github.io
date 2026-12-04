@@ -6,7 +6,7 @@ export default function Nav() {
   return (
     <header className="nav">
       <div className="nav-inner">
-        <a className="brand" href="#top" aria-label="Gulu AI home">
+        <a className="brand" href="/" aria-label="Gulu AI home">
           <LogoMark />
           Gulu AI
         </a>
@@ -17,7 +17,7 @@ export default function Nav() {
             </li>
           ))}
         </ul>
-        <a className="btn btn-light" href="#products">
+        <a className="btn btn-light" href="/#products">
           Get started
         </a>
       </div>

@@ -1,5 +1,5 @@
 import { products } from '../data/products.ts'
-import { contactEmail } from '../data/site.ts'
+import { contactEmail, socialLinks } from '../data/site.ts'
 import { LogoMark } from './Icons.tsx'
 import './Footer.css'
 
@@ -10,8 +10,11 @@ export default function Footer() {
     <footer className="footer">
       <div className="wrap footer-grid">
         <div className="about">
-          <a className="brand" href="#top"><LogoMark />Gulu AI</a>
-          <p>AI productivity tools that work inside the apps you already use.</p>
+          <a className="brand" href="/"><LogoMark />Gulu AI</a>
+          <p>
+            Local-first, open-source AI productivity tools by @mylxsw — built to work inside the
+            apps you already use.
+          </p>
         </div>
         <div>
           <h4>Products</h4>
@@ -26,8 +29,12 @@ export default function Footer() {
         <div>
           <h4>Company</h4>
           <ul>
-            <li><a href="#approach">About</a></li>
+            <li><a href="/about/">About Gulu AI</a></li>
+            <li><a href="/faq/">FAQ</a></li>
+            <li><a href={socialLinks.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href={socialLinks.x} target="_blank" rel="noopener noreferrer">X (@mylxsw)</a></li>
             <li><a href={`mailto:${contactEmail}`}>Contact</a></li>
+            <li><a href="/llms.txt">llms.txt</a></li>
           </ul>
         </div>
       </div>

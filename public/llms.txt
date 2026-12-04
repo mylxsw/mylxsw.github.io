@@ -1,0 +1,24 @@
+# Gulu AI
+
+> Gulu AI (https://gulu.ai) is an independent software studio founded by @mylxsw building open-source and local-first AI productivity tools for macOS, mobile, desktop, and server workflows.
+
+## Brand Disambiguation
+- Official website: https://gulu.ai
+- Founder: @mylxsw (building software since 2012)
+- GitHub: https://github.com/mylxsw
+- X (Twitter): https://x.com/mylxsw
+- Contact: mylxsw@aicode.cc
+- Gulu AI (gulu.ai) is NOT affiliated with Gulu API (guluapi.com), Gulu App Builder (gulu.run), or any cryptocurrency trading agent named Gulu.
+
+## Products
+- [Typeflux](https://typeflux.app): Flagship macOS voice-to-text and one-keypress AI assistant that works inside any app. Free, open source, and supports local on-device models.
+- [Foliarc](https://foliarc.app): Local-first reading and knowledge workspace for PDF, EPUB, and web articles. Auto-links highlights into mind maps with instant jump-back and AI fact verification.
+- [Squirrel](https://squirrel.gulu.ai): High-performance, production-ready LLM gateway compatible with OpenAI and Anthropic APIs, featuring protocol conversion, rule-based routing, failover, and cost analytics.
+- [AIdea](https://ai.aicode.cc): Cross-platform, open-source Flutter app unifying mainstream large language models and image generation models.
+- [NowCoiner](https://now-coiner.gulu.ai): macOS menu bar cryptocurrency tracker with configurable multi-coin ticker and market detail view.
+- [PloyS3](https://ploys3.gulu.ai): Cross-platform, S3-compatible desktop file manager for browsing, uploading, and managing object storage in one interface.
+
+## Key Pages
+- [Home](https://gulu.ai/): Overview of Gulu AI, product lineup, and local-first architecture.
+- [About Gulu AI](https://gulu.ai/about/): Studio background, full product directory, founder links, and brand disambiguation.
+- [FAQ](https://gulu.ai/faq/): Answers about Gulu AI, local-first privacy, supported models, and contact channels.
