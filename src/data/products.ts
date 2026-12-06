@@ -76,11 +76,11 @@ export const products: Product[] = [
     logo: '/logos/aidea.png',
     tag: 'AI app',
     description:
-      'One app for mainstream large language models and image generation models. Built with Flutter and fully open source.',
-    url: 'https://ai.aicode.cc',
+      'An open-source Flutter client for multi-model chat and image generation. V2.0 is available now. V3, a personal AI agent, is in development.',
+    url: 'https://aidea.gulu.ai/',
     platforms: ['Cross-platform', 'Open source'],
     applicationCategory: 'ProductivityApplication',
-    operatingSystem: 'macOS, Windows, iOS, Android',
+    operatingSystem: 'macOS, Windows, Android, Web',
   },
   {
     slug: 'nowcoiner',

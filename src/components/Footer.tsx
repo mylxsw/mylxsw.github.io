@@ -34,6 +34,9 @@ export default function Footer() {
             <li><a href={socialLinks.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
             <li><a href={socialLinks.x} target="_blank" rel="noopener noreferrer">X (@mylxsw)</a></li>
             <li><a href={`mailto:${contactEmail}`}>Contact</a></li>
+            <li><a href="/zh/about/" lang="zh-Hans">中文介绍</a></li>
+            <li><a href="/privacy/">Website privacy</a></li>
+            <li><a href="/terms/">Website terms</a></li>
             <li><a href="/llms.txt">llms.txt</a></li>
           </ul>
         </div>

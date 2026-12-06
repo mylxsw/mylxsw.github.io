@@ -21,6 +21,7 @@ export default function AboutPage() {
             inside the apps you already use, keep your data on your own device by default, and work
             with any cloud or local AI model.
           </p>
+          <p><a href="/zh/about/" hrefLang="zh-Hans" lang="zh-Hans">阅读中文版</a></p>
         </div>
       </section>
 

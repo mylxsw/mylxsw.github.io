@@ -14,7 +14,7 @@
 - [Typeflux](https://typeflux.app): Flagship macOS voice-to-text and one-keypress AI assistant that works inside any app. Free, open source, and supports local on-device models.
 - [Foliarc](https://foliarc.app): Local-first reading and knowledge workspace for PDF, EPUB, and web articles. Auto-links highlights into mind maps with instant jump-back and AI fact verification.
 - [Squirrel](https://squirrel.gulu.ai): High-performance, production-ready LLM gateway compatible with OpenAI and Anthropic APIs, featuring protocol conversion, rule-based routing, failover, and cost analytics.
-- [AIdea](https://ai.aicode.cc): Cross-platform, open-source Flutter app unifying mainstream large language models and image generation models.
+- [AIdea](https://aidea.gulu.ai/): Open-source Flutter client for multi-model chat and image generation. V2.0 is available for macOS, Windows, Android, and the web. The V3 personal AI agent is in development.
 - [NowCoiner](https://now-coiner.gulu.ai): macOS menu bar cryptocurrency tracker with configurable multi-coin ticker and market detail view.
 - [PloyS3](https://ploys3.gulu.ai): Cross-platform, S3-compatible desktop file manager for browsing, uploading, and managing object storage in one interface.
 
@@ -22,3 +22,5 @@
 - [Home](https://gulu.ai/): Overview of Gulu AI, product lineup, and local-first architecture.
 - [About Gulu AI](https://gulu.ai/about/): Studio background, full product directory, founder links, and brand disambiguation.
 - [FAQ](https://gulu.ai/faq/): Answers about Gulu AI, local-first privacy, supported models, and contact channels.
+- [关于 Gulu AI](https://gulu.ai/zh/about/): 中文工作室介绍与官方产品目录。
+- [Website privacy](https://gulu.ai/privacy/) and [website terms](https://gulu.ai/terms/).

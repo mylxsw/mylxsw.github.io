@@ -56,7 +56,7 @@ const websiteNode = {
   '@id': `${siteUrl}/#website`,
   name: siteName,
   url: `${siteUrl}/`,
-  inLanguage: 'en',
+  inLanguage: ['en', 'zh-Hans'],
   publisher: { '@id': `${siteUrl}/#organization` },
 }
 
@@ -173,6 +173,27 @@ const routes = [
       ],
     },
   },
+  ...[
+    ['/privacy', 'Website Privacy — Gulu AI', 'How the Gulu AI website handles visits, font requests, external links, and email inquiries.'],
+    ['/terms', 'Website Terms of Use — Gulu AI', 'How to use the Gulu AI product directory and find the licenses for its software.'],
+    ['/zh/about', '关于 Gulu AI 工作室与开源 AI 工具', '了解开发者 mylxsw 的独立工作室，找到 Typeflux、Foliarc、Squirrel、AIdea 等产品的官方网站和联系渠道。'],
+  ].map(([pathname, title, description]) => ({
+    pathname, title, description,
+    outFile: path.join(outDir, pathname.slice(1), 'index.html'),
+    canonical: `${siteUrl}${pathname}/`,
+    robots: 'index, follow',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [organizationNode, websiteNode, {
+        '@type': pathname === '/zh/about' ? 'AboutPage' : 'WebPage',
+        url: `${siteUrl}${pathname}/`,
+        name: title,
+        description,
+        inLanguage: pathname === '/zh/about' ? 'zh-Hans' : 'en',
+        isPartOf: { '@id': `${siteUrl}/#website` },
+      }],
+    },
+  })),
   {
     pathname: '/404',
     outFile: path.join(outDir, '404.html'),
@@ -192,7 +213,7 @@ function buildSeoHead(route) {
     `<link rel="canonical" href="${escapeHtml(route.canonical)}" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="${escapeHtml(siteName)}" />`,
-    `<meta property="og:locale" content="en_US" />`,
+    `<meta property="og:locale" content="${route.pathname === '/zh/about' ? 'zh_CN' : 'en_US'}" />`,
     `<meta property="og:url" content="${escapeHtml(route.canonical)}" />`,
     `<meta property="og:title" content="${escapeHtml(route.title)}" />`,
     `<meta property="og:description" content="${escapeHtml(route.description)}" />`,
@@ -207,6 +228,12 @@ function buildSeoHead(route) {
     `<meta name="twitter:image" content="${escapeHtml(ogImage)}" />`,
     `<meta name="twitter:image:alt" content="${escapeHtml(ogImageAlt)}" />`,
   ]
+  if (['/about', '/zh/about'].includes(route.pathname)) {
+    lines.push(
+      `<link rel="alternate" hreflang="en" href="${siteUrl}/about/" />`,
+      `<link rel="alternate" hreflang="zh-Hans" href="${siteUrl}/zh/about/" />`,
+    )
+  }
   if (route.jsonLd) {
     const serialized = JSON.stringify(route.jsonLd).replace(/</g, '\\u003c')
     lines.push(`<script type="application/ld+json">${serialized}</script>`)
@@ -222,6 +249,7 @@ for (const route of routes) {
     throw new Error(`[prerender] Missing <h1> for route ${route.pathname}`)
   }
   let html = template.replace(seoHeadRegex, buildSeoHead(route))
+  if (route.pathname === '/zh/about') html = html.replace('<html lang="en">', '<html lang="zh-Hans">')
   html = html.replace('<!--APP_HTML-->', appHtml)
   fs.mkdirSync(path.dirname(route.outFile), { recursive: true })
   fs.writeFileSync(route.outFile, html, 'utf8')

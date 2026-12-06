@@ -7,6 +7,8 @@ import Stats from './components/Stats.tsx'
 import Closing from './components/Closing.tsx'
 import Footer from './components/Footer.tsx'
 import AboutPage from './pages/AboutPage.tsx'
+import WebsiteNotice from './pages/WebsiteNotice.tsx'
+import AboutZhPage from './pages/AboutZhPage.tsx'
 import FaqPage from './pages/FaqPage.tsx'
 import NotFoundPage from './pages/NotFoundPage.tsx'
 
@@ -39,6 +41,10 @@ export default function App({ pathname }: AppProps) {
           </>
         ) : current === '/about' ? (
           <AboutPage />
+        ) : current === '/zh/about' ? (
+          <AboutZhPage />
+        ) : current === '/privacy' || current === '/terms' ? (
+          <WebsiteNotice privacy={current === '/privacy'} />
         ) : current === '/faq' ? (
           <FaqPage />
         ) : (

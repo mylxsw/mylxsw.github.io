@@ -60,6 +60,11 @@ export const faqs: FaqItem[] = [
       'Typeflux (typeflux.app) is Gulu AI’s flagship macOS app for fast voice-to-text and one-key AI assistance inside any app, alongside Foliarc (foliarc.app) for local-first deep reading and mind-map synthesis, and Squirrel (squirrel.gulu.ai) for production LLM routing.',
   },
   {
+    question: 'Where can I find AIdea and which version is available?',
+    answer:
+      'The official AIdea site is aidea.gulu.ai. V2.0 is the available multi-model client for macOS, Windows, Android, and the web. The V3 personal AI agent is in development.',
+  },
+  {
     question: 'How can I follow updates or contact Gulu AI?',
     answer:
       'You can follow build logs and releases from @mylxsw on X (x.com/mylxsw) and GitHub (github.com/mylxsw), or email mylxsw@aicode.cc directly.',
