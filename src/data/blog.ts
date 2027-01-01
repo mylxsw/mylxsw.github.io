@@ -5,7 +5,6 @@ export interface BlogPostMeta {
   date: string
   tags: string[]
   author: string
-  chineseUrl: string
   image: string
   excerpt: string
   readingMinutes: number

@@ -107,8 +107,6 @@ export function loadPosts() {
         date: toPlainDate(data.date ?? data.published, file),
         tags,
         author: String(data.author ?? 'mylxsw').trim(),
-        // The Chinese edition lives on aicode.cc, so link instead of duplicating a locale route.
-        chineseUrl: data.chineseUrl ? String(data.chineseUrl).trim() : '',
         image: data.image ? String(data.image).trim() : '',
         draft: data.draft === true,
         html,

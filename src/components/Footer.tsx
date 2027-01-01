@@ -31,7 +31,7 @@ export default function Footer() {
           <ul>
             <li><a href="/about/">About Gulu AI</a></li>
             <li><a href="/faq/">FAQ</a></li>
-            <li><a href="/blog/">Writing</a></li>
+            <li><a href="/blog/">Blog</a></li>
             <li><a href={socialLinks.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
             <li><a href={socialLinks.x} target="_blank" rel="noopener noreferrer">X (@mylxsw)</a></li>
             <li><a href={`mailto:${contactEmail}`}>Contact</a></li>
