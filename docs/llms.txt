@@ -2,13 +2,12 @@
 
 > Gulu AI (https://gulu.ai) is an independent software studio founded by @mylxsw building open-source and local-first AI productivity tools for macOS, mobile, desktop, and server workflows.
 
-## Brand Disambiguation
+## Identity & Contact
 - Official website: https://gulu.ai
 - Founder: @mylxsw (building software since 2012)
 - GitHub: https://github.com/mylxsw
 - X (Twitter): https://x.com/mylxsw
 - Contact: mylxsw@aicode.cc
-- Gulu AI (gulu.ai) is NOT affiliated with Gulu API (guluapi.com), Gulu App Builder (gulu.run), or any cryptocurrency trading agent named Gulu.
 
 ## Products
 - [Typeflux](https://typeflux.app): Flagship macOS voice-to-text and one-keypress AI assistant that works inside any app. Free, open source, and supports local on-device models.
@@ -20,7 +19,14 @@
 
 ## Key Pages
 - [Home](https://gulu.ai/): Overview of Gulu AI, product lineup, and local-first architecture.
-- [About Gulu AI](https://gulu.ai/about/): Studio background, full product directory, founder links, and brand disambiguation.
+- [About Gulu AI](https://gulu.ai/about/): Studio background, full product directory, and founder links.
 - [FAQ](https://gulu.ai/faq/): Answers about Gulu AI, local-first privacy, supported models, and contact channels.
 - [关于 Gulu AI](https://gulu.ai/zh/about/): 中文工作室介绍与官方产品目录。
 - [Website privacy](https://gulu.ai/privacy/) and [website terms](https://gulu.ai/terms/).
+
+## Writing (English)
+Gulu AI publishes engineering notes in English. Chinese editions are published on https://aicode.cc.
+
+- [All writing](https://gulu.ai/blog/): index of Gulu AI engineering notes.
+- [RSS feed](https://gulu.ai/blog/rss.xml): Atom/RSS subscription for the same articles.
+- [Engineering notes from Gulu AI: what we publish here](https://gulu.ai/blog/engineering-notes-on-gulu-ai/): Gulu AI now publishes engineering notes in English on gulu.ai — the problems we hit building local-first AI tools, how we diagnosed them, and what we changed. Chinese editions stay on aicode.cc.

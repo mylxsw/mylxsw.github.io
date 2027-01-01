@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Gulu AI — Writing</title>
+    <link>https://gulu.ai/blog/</link>
+    <description>Engineering notes from Gulu AI on local-first and open-source AI tools.</description>
+    <language>en</language>
+    <generator>gulu.ai prerender</generator>
+    <lastBuildDate>Fri, 01 Jan 2027 13:43:26 GMT</lastBuildDate>
+    <atom:link href="https://gulu.ai/blog/rss.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>Engineering notes from Gulu AI: what we publish here</title>
+    <link>https://gulu.ai/blog/engineering-notes-on-gulu-ai/</link>
+    <guid isPermaLink="true">https://gulu.ai/blog/engineering-notes-on-gulu-ai/</guid>
+    <pubDate>Fri, 01 Jan 2027 01:00:00 GMT</pubDate>
+    <description>We spend most of our time inside three problems: getting speech recognition cheap enough to run on a laptop, keeping documents and notes on the user's own machine, and making an AI agent that asks before it changes anything. Those problems rarely have interesting solutions in the marketing copy and very interesting solutions in the code.</description>
+    <category>studio</category>
+    <category>local-first</category>
+    <category>open-source</category>
+  </item>
+  </channel>
+</rss>

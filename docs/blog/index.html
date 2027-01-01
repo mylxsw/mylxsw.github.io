@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#07080d" />
+    <link rel="icon" type="image/svg+xml" href="/brand/gulu-mark.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+        <title>Writing — Gulu AI | Engineering Notes on Local-First AI Tools</title>
+    <meta name="description" content="Engineering notes from Gulu AI: local-first architecture, on-device models, macOS and mobile tooling, and what we learned shipping open-source AI products." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://gulu.ai/blog/" />
+    <link rel="alternate" type="application/rss+xml" title="Gulu AI — Writing" href="https://gulu.ai/blog/rss.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Gulu AI" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://gulu.ai/blog/" />
+    <meta property="og:title" content="Writing — Gulu AI | Engineering Notes on Local-First AI Tools" />
+    <meta property="og:description" content="Engineering notes from Gulu AI: local-first architecture, on-device models, macOS and mobile tooling, and what we learned shipping open-source AI products." />
+    <meta property="og:image" content="https://gulu.ai/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Gulu AI — Local-first AI tools built for real work: Typeflux, Foliarc, Squirrel, AIdea, NowCoiner, and PloyS3" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@mylxsw" />
+    <meta name="twitter:title" content="Writing — Gulu AI | Engineering Notes on Local-First AI Tools" />
+    <meta name="twitter:description" content="Engineering notes from Gulu AI: local-first architecture, on-device models, macOS and mobile tooling, and what we learned shipping open-source AI products." />
+    <meta name="twitter:image" content="https://gulu.ai/og-image.png" />
+    <meta name="twitter:image:alt" content="Gulu AI — Local-first AI tools built for real work: Typeflux, Foliarc, Squirrel, AIdea, NowCoiner, and PloyS3" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://gulu.ai/#organization","name":"Gulu AI","url":"https://gulu.ai/","logo":{"@type":"ImageObject","url":"https://gulu.ai/icon-512.png","width":512,"height":512},"email":"mylxsw@aicode.cc","founder":{"@id":"https://gulu.ai/#founder"},"sameAs":["https://github.com/mylxsw","https://x.com/mylxsw"],"description":"Independent software studio by @mylxsw building open-source and local-first AI productivity tools for Mac, mobile, desktop, and server."},{"@type":"WebSite","@id":"https://gulu.ai/#website","name":"Gulu AI","url":"https://gulu.ai/","inLanguage":["en","zh-Hans"],"publisher":{"@id":"https://gulu.ai/#organization"}},{"@type":"Blog","@id":"https://gulu.ai/blog/#blog","url":"https://gulu.ai/blog/","name":"Gulu AI — Writing","description":"Engineering notes from Gulu AI on local-first and open-source AI tools.","inLanguage":"en","publisher":{"@id":"https://gulu.ai/#organization"},"blogPost":[{"@type":"BlogPosting","headline":"Engineering notes from Gulu AI: what we publish here","url":"https://gulu.ai/blog/engineering-notes-on-gulu-ai/","datePublished":"2027-01-01","inLanguage":"en"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Gulu AI","item":"https://gulu.ai/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://gulu.ai/blog/"}]}]}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" />
+    <link rel="stylesheet" crossorigin href="/assets/index-CNLKdWBG.css">
+  </head>
+  <body>
+    <div id="root"><link rel="preload" as="image" href="/brand/gulu-mark.svg"/><header class="nav"><div class="nav-inner"><a class="brand" href="/" aria-label="Gulu AI home"><img src="/brand/gulu-mark.svg" alt="" width="28" height="28"/>Gulu AI</a><ul><li><a href="/#products">Products</a></li><li><a href="/#platform">Platform</a></li><li><a href="/about/">About</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/blog/">Blog</a></li></ul><a class="btn btn-light" href="/#products">Get started</a></div></header><main id="top"><section class="subpage-hero"><div class="wrap"><span class="kicker">Writing</span><h1>Notes from <span class="serif">the studio</span></h1><p class="lede">Engineering notes from Gulu AI: what we build, what broke, and what we learned while shipping local-first and open-source AI tools for Mac, mobile, and server.</p><div class="subpage-actions"><a class="btn" href="/blog/rss.xml">Subscribe by RSS</a><a class="btn" href="https://aicode.cc" target="_blank" rel="noopener noreferrer">中文文章 · aicode.cc</a></div></div></section><section class="subpage-section"><div class="wrap"><div class="blog-list"><div class="blog-group"><h2 class="blog-year">2027</h2><article class="card blog-entry"><div class="meta"><time dateTime="2027-01-01">January 1, 2027</time><span>·</span><span>1<!-- --> min read</span></div><h2><a href="/blog/engineering-notes-on-gulu-ai/">Engineering notes from Gulu AI: what we publish here</a></h2><p>We spend most of our time inside three problems: getting speech recognition cheap enough to run on a laptop, keeping documents and notes on the user&#x27;s own machine, and making an AI agent that asks before it changes anything. Those problems rarely have interesting solutions in the marketing copy and very interesting solutions in the code.</p><div class="tag-row"><span class="tag">studio</span><span class="tag">local-first</span><span class="tag">open-source</span></div></article></div></div><div class="subpage-actions"><a class="btn btn-light" href="/#products">Explore all products <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a><a class="btn" href="/faq/">FAQ</a><a class="btn" href="mailto:mylxsw@aicode.cc">Contact us</a></div></div></section></main><footer class="footer"><div class="wrap footer-grid"><div class="about"><a class="brand" href="/"><img src="/brand/gulu-mark.svg" alt="" width="28" height="28"/>Gulu AI</a><p>Local-first, open-source AI productivity tools by @mylxsw — built to work inside the apps you already use.</p></div><div><h4>Products</h4><ul><li><a href="https://typeflux.app" target="_blank" rel="noopener noreferrer">Typeflux</a></li><li><a href="https://foliarc.app" target="_blank" rel="noopener noreferrer">Foliarc</a></li><li><a href="https://squirrel.gulu.ai" target="_blank" rel="noopener noreferrer">Squirrel</a></li><li><a href="https://aidea.gulu.ai/" target="_blank" rel="noopener noreferrer">AIdea</a></li><li><a href="https://now-coiner.gulu.ai" target="_blank" rel="noopener noreferrer">NowCoiner</a></li><li><a href="https://ploys3.gulu.ai" target="_blank" rel="noopener noreferrer">PloyS3</a></li></ul></div><div><h4>Company</h4><ul><li><a href="/about/">About Gulu AI</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/blog/">Writing</a></li><li><a href="https://github.com/mylxsw" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://x.com/mylxsw" target="_blank" rel="noopener noreferrer">X (@mylxsw)</a></li><li><a href="mailto:mylxsw@aicode.cc">Contact</a></li><li><a href="/zh/about/" lang="zh-Hans">中文介绍</a></li><li><a href="/privacy/">Website privacy</a></li><li><a href="/terms/">Website terms</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></div></div><div class="legal"><div class="wrap"><span>© <!-- -->2027<!-- --> Gulu AI. All rights reserved.</span><span>gulu.ai</span></div></div></footer></div>
+  </body>
+</html>

@@ -53,38 +53,6 @@ export default function AboutPage() {
 
       <section className="subpage-section">
         <div className="wrap">
-          <h2>Brand Disambiguation</h2>
-          <div className="card subpage-card">
-            <h3>Which “Gulu” is gulu.ai?</h3>
-            <p>
-              <strong>Gulu AI (https://gulu.ai)</strong> is the official home of the open-source
-              and local-first productivity tools built by <strong>@mylxsw</strong> — specifically
-              Typeflux, Foliarc, Squirrel LLM Gateway, AIdea, NowCoiner, and PloyS3.
-            </p>
-            <ul>
-              <li>
-                <strong>Not Gulu API (guluapi.com):</strong> gulu.ai does not operate the
-                third-party API resale service at guluapi.com. Our self-hosted LLM gateway is{' '}
-                <a href="https://squirrel.gulu.ai" target="_blank" rel="noopener noreferrer">
-                  Squirrel (squirrel.gulu.ai)
-                </a>
-                .
-              </li>
-              <li>
-                <strong>Not Gulu App Builder (gulu.run):</strong> gulu.ai is unrelated to the
-                browser app/game generator at gulu.run.
-              </li>
-              <li>
-                <strong>Not crypto trading agents:</strong> gulu.ai is not affiliated with any
-                cryptocurrency trading bot or token named Gulu.
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section className="subpage-section">
-        <div className="wrap">
           <h2>Official Links &amp; Contact</h2>
           <div className="card subpage-card">
             <p>

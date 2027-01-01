@@ -21,6 +21,28 @@ npm run lint
 - **Colors and fonts:** the tokens at the top of `src/styles/global.css`.
 - **Company logo:** `public/brand/gulu-mark.svg` is the vector version of the approved violet G concept. Navigation, footer, and browser icon use the same file. The adjacent wordmark inherits the foreground color for dark/light backgrounds.
 
+### Blog posts
+
+English engineering notes live in `content/blog/`. One post is one kebab-case Markdown file, and the file name is the URL slug (`content/blog/local-whisper-on-a-laptop.md` becomes `https://gulu.ai/blog/local-whisper-on-a-laptop/`).
+
+```markdown
+---
+title: Local Whisper on a laptop
+description: Two sentences for search results and the RSS preview. Required.
+date: 2027-01-12
+tags: [local-first, macos]
+chineseUrl: https://aicode.cc/<article>   # optional, only when a Chinese edition exists
+image: /blog/local-whisper-on-a-laptop.png # optional, 1200x630 social card
+draft: true                                # optional, hides the post
+---
+
+Body markdown. GitHub-flavoured: headings, lists, tables, code fences, images.
+```
+
+`npm run build` renders every published post into a static page with no client JavaScript, then refreshes `docs/sitemap.xml`, `docs/blog/rss.xml`, and `docs/llms.txt` from the `public/` sources, so a rebuild never appends twice. The build fails on a non-kebab file name, a missing `title`/`description`, a `date` that is not `YYYY-MM-DD`, a `description` shorter than 40 characters, or a duplicate slug. Commit the generated `docs/blog/` output together with the source.
+
+Chinese articles are published on [aicode.cc](https://aicode.cc) instead of a `zh` locale route here; `chineseUrl` links the English post to its Chinese edition and posts without it fall back to a note pointing at aicode.cc.
+
 The five product icons in `public/logos/` are restored unchanged from `backup/pre-gulu-ai-2026-10-08:src/assets/`. They were checked against the corresponding product projects, including the current AIdea iOS app icon. These bundled images replace the letter placeholders and do not depend on external image hosts.
 
 ## Structure
