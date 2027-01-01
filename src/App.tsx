@@ -10,10 +10,14 @@ import AboutPage from './pages/AboutPage.tsx'
 import WebsiteNotice from './pages/WebsiteNotice.tsx'
 import AboutZhPage from './pages/AboutZhPage.tsx'
 import FaqPage from './pages/FaqPage.tsx'
+import BlogPage from './pages/BlogPage.tsx'
+import BlogPostPage from './pages/BlogPostPage.tsx'
 import NotFoundPage from './pages/NotFoundPage.tsx'
+import type { BlogData } from './data/blog.ts'
 
 export interface AppProps {
   pathname?: string
+  blog?: BlogData
 }
 
 function normalizePath(rawPath: string): string {
@@ -21,7 +25,7 @@ function normalizePath(rawPath: string): string {
   return cleaned === '/404.html' ? '/404' : cleaned
 }
 
-export default function App({ pathname }: AppProps) {
+export default function App({ pathname, blog }: AppProps) {
   const current = normalizePath(
     pathname ?? (typeof window !== 'undefined' ? window.location.pathname : '/'),
   )
@@ -47,6 +51,10 @@ export default function App({ pathname }: AppProps) {
           <WebsiteNotice privacy={current === '/privacy'} />
         ) : current === '/faq' ? (
           <FaqPage />
+        ) : current === '/blog' ? (
+          <BlogPage posts={blog?.posts ?? []} />
+        ) : current.startsWith('/blog/') && blog?.post ? (
+          <BlogPostPage post={blog.post} prev={blog.prev} next={blog.next} />
         ) : (
           <NotFoundPage />
         )}

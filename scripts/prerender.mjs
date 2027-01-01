@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { publishedPosts, rssFeed } from './blog.mjs'
 
 const projectRoot = path.resolve(import.meta.dirname, '..')
 const outDir = path.join(projectRoot, 'docs')
@@ -11,6 +12,14 @@ const template = fs.readFileSync(templatePath, 'utf8')
 const ssrModuleUrl = pathToFileURL(path.join(ssrDir, 'entry-server.js')).href
 const { render, products, faqs, siteUrl, siteName, contactEmail, socialLinks } =
   await import(ssrModuleUrl)
+
+const posts = publishedPosts()
+const postMetas = posts.map(({ html: _html, ...meta }) => meta)
+const blogFeed = {
+  title: `${siteName} — Writing`,
+  description: 'Engineering notes from Gulu AI on local-first and open-source AI tools.',
+  language: 'en',
+}
 
 const ogImage = `${siteUrl}/og-image.png`
 const ogImageAlt =
@@ -109,6 +118,100 @@ function makeBreadcrumb(items) {
   }
 }
 
+const blogListNode = {
+  '@type': 'Blog',
+  '@id': `${siteUrl}/blog/#blog`,
+  url: `${siteUrl}/blog/`,
+  name: blogFeed.title,
+  description: blogFeed.description,
+  inLanguage: 'en',
+  publisher: { '@id': `${siteUrl}/#organization` },
+  blogPost: posts.map((post) => ({
+    '@type': 'BlogPosting',
+    headline: post.title,
+    url: `${siteUrl}/blog/${post.slug}/`,
+    datePublished: post.date,
+    inLanguage: 'en',
+  })),
+}
+
+function blogPostingNode(post) {
+  return {
+    '@type': 'BlogPosting',
+    '@id': `${siteUrl}/blog/${post.slug}/#article`,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': `${siteUrl}/blog/${post.slug}/` },
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    dateModified: post.date,
+    inLanguage: 'en',
+    author: { '@type': 'Person', name: post.author, url: socialLinks.github },
+    publisher: { '@id': `${siteUrl}/#organization` },
+    isPartOf: { '@id': `${siteUrl}/blog/#blog` },
+    image: post.image ? new URL(post.image, `${siteUrl}/`).href : ogImage,
+    articleSection: post.tags,
+    keywords: post.tags.join(', '),
+  }
+}
+
+const nav = (post) => (post ? { slug: post.slug, title: post.title, date: post.date } : null)
+
+const blogRoutes = [
+  {
+    pathname: '/blog',
+    outFile: path.join(outDir, 'blog', 'index.html'),
+    title: 'Writing — Gulu AI | Engineering Notes on Local-First AI Tools',
+    description:
+      'Engineering notes from Gulu AI: local-first architecture, on-device models, macOS and mobile tooling, and what we learned shipping open-source AI products.',
+    canonical: `${siteUrl}/blog/`,
+    robots: 'index, follow',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        organizationNode,
+        websiteNode,
+        blogListNode,
+        makeBreadcrumb([
+          { name: 'Gulu AI', url: `${siteUrl}/` },
+          { name: 'Writing', url: `${siteUrl}/blog/` },
+        ]),
+      ],
+    },
+    blog: { posts: postMetas },
+    staticPage: true,
+  },
+  ...posts.map((post, index) => ({
+    pathname: `/blog/${post.slug}`,
+    outFile: path.join(outDir, 'blog', post.slug, 'index.html'),
+    title: `${post.title} — Gulu AI`,
+    description: post.description,
+    canonical: `${siteUrl}/blog/${post.slug}/`,
+    robots: 'index, follow',
+    publishedTime: post.date,
+    ogType: 'article',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        organizationNode,
+        websiteNode,
+        blogPostingNode(post),
+        makeBreadcrumb([
+          { name: 'Gulu AI', url: `${siteUrl}/` },
+          { name: 'Writing', url: `${siteUrl}/blog/` },
+          { name: post.title, url: `${siteUrl}/blog/${post.slug}/` },
+        ]),
+      ],
+    },
+    blog: {
+      posts: postMetas,
+      post,
+      prev: nav(posts[index - 1]),
+      next: nav(posts[index + 1]),
+    },
+    staticPage: true,
+  })),
+]
+
 const routes = [
   {
     pathname: '/',
@@ -194,6 +297,7 @@ const routes = [
       }],
     },
   })),
+  ...blogRoutes,
   {
     pathname: '/404',
     outFile: path.join(outDir, '404.html'),
@@ -211,7 +315,8 @@ function buildSeoHead(route) {
     `<meta name="description" content="${escapeHtml(route.description)}" />`,
     `<meta name="robots" content="${escapeHtml(route.robots)}" />`,
     `<link rel="canonical" href="${escapeHtml(route.canonical)}" />`,
-    `<meta property="og:type" content="website" />`,
+    `<link rel="alternate" type="application/rss+xml" title="${escapeHtml(blogFeed.title)}" href="${siteUrl}/blog/rss.xml" />`,
+    `<meta property="og:type" content="${route.ogType ?? 'website'}" />`,
     `<meta property="og:site_name" content="${escapeHtml(siteName)}" />`,
     `<meta property="og:locale" content="${route.pathname === '/zh/about' ? 'zh_CN' : 'en_US'}" />`,
     `<meta property="og:url" content="${escapeHtml(route.canonical)}" />`,
@@ -228,6 +333,9 @@ function buildSeoHead(route) {
     `<meta name="twitter:image" content="${escapeHtml(ogImage)}" />`,
     `<meta name="twitter:image:alt" content="${escapeHtml(ogImageAlt)}" />`,
   ]
+  if (route.publishedTime) {
+    lines.push(`<meta property="article:published_time" content="${route.publishedTime}" />`)
+  }
   if (['/about', '/zh/about'].includes(route.pathname)) {
     lines.push(
       `<link rel="alternate" hreflang="en" href="${siteUrl}/about/" />`,
@@ -244,16 +352,59 @@ function buildSeoHead(route) {
 const seoHeadRegex = /<!--SEO_HEAD_START-->[\s\S]*?<!--SEO_HEAD_END-->/
 
 for (const route of routes) {
-  const appHtml = render(route.pathname)
+  const appHtml = render(route.pathname, route.blog)
   if (!appHtml.includes('<h1')) {
     throw new Error(`[prerender] Missing <h1> for route ${route.pathname}`)
   }
   let html = template.replace(seoHeadRegex, buildSeoHead(route))
   if (route.pathname === '/zh/about') html = html.replace('<html lang="en">', '<html lang="zh-Hans">')
   html = html.replace('<!--APP_HTML-->', appHtml)
+  if (route.staticPage) {
+    // Blog pages have no interactive React: keep the article HTML, drop the client bundle.
+    html = html.replace(/^\s*<script type="module"[^\n]*?><\/script>\n/m, '')
+  }
   fs.mkdirSync(path.dirname(route.outFile), { recursive: true })
   fs.writeFileSync(route.outFile, html, 'utf8')
   console.log(`[prerender] Wrote ${path.relative(projectRoot, route.outFile)} (${html.length}B)`)
 }
+
+const sitemapSource = fs.readFileSync(path.join(projectRoot, 'public', 'sitemap.xml'), 'utf8')
+const blogSitemapEntries = [
+  { loc: `${siteUrl}/blog/`, lastmod: posts.length ? posts[0].date : new Date().toISOString().slice(0, 10), changefreq: 'weekly', priority: '0.9' },
+  ...posts.map((post) => ({ loc: `${siteUrl}/blog/${post.slug}/`, lastmod: post.date, changefreq: 'yearly', priority: '0.7' })),
+]
+  .map(
+    (entry) =>
+      `  <url>\n    <loc>${entry.loc}</loc>\n    <lastmod>${entry.lastmod}</lastmod>\n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>\n  </url>`,
+  )
+  .join('\n')
+fs.writeFileSync(
+  path.join(outDir, 'sitemap.xml'),
+  sitemapSource.replace('</urlset>', `${blogSitemapEntries}\n</urlset>`),
+  'utf8',
+)
+
+fs.mkdirSync(path.join(outDir, 'blog'), { recursive: true })
+fs.writeFileSync(
+  path.join(outDir, 'blog', 'rss.xml'),
+  rssFeed({ siteUrl, ...blogFeed }, posts),
+  'utf8',
+)
+
+const llmsSource = fs.readFileSync(path.join(projectRoot, 'public', 'llms.txt'), 'utf8')
+const llmsPosts = posts
+  .map((post) => `- [${post.title}](${siteUrl}/blog/${post.slug}/): ${post.description}`)
+  .join('\n')
+fs.writeFileSync(
+  path.join(outDir, 'llms.txt'),
+  `${llmsSource.trimEnd()}\n\n## Writing (English)\n` +
+    `Gulu AI publishes engineering notes in English. Chinese editions are published on https://aicode.cc.\n\n` +
+    `- [All writing](${siteUrl}/blog/): index of Gulu AI engineering notes.\n` +
+    `- [RSS feed](${siteUrl}/blog/rss.xml): Atom/RSS subscription for the same articles.\n` +
+    `${llmsPosts}\n`,
+  'utf8',
+)
+
+console.log(`[prerender] Blog: ${posts.length} post(s), sitemap.xml, blog/rss.xml, llms.txt`)
 
 fs.rmSync(ssrDir, { recursive: true, force: true })

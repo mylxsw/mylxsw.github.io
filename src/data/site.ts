@@ -7,6 +7,7 @@ export const navLinks = [
   { label: 'Platform', href: '/#platform' },
   { label: 'About', href: '/about/' },
   { label: 'FAQ', href: '/faq/' },
+  { label: 'Blog', href: '/blog/' },
 ]
 
 export const modelProviders = [

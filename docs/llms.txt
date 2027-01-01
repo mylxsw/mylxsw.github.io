@@ -24,3 +24,10 @@
 - [FAQ](https://gulu.ai/faq/): Answers about Gulu AI, local-first privacy, supported models, and contact channels.
 - [关于 Gulu AI](https://gulu.ai/zh/about/): 中文工作室介绍与官方产品目录。
 - [Website privacy](https://gulu.ai/privacy/) and [website terms](https://gulu.ai/terms/).
+
+## Writing (English)
+Gulu AI publishes engineering notes in English. Chinese editions are published on https://aicode.cc.
+
+- [All writing](https://gulu.ai/blog/): index of Gulu AI engineering notes.
+- [RSS feed](https://gulu.ai/blog/rss.xml): Atom/RSS subscription for the same articles.
+- [Engineering notes from Gulu AI: what we publish here](https://gulu.ai/blog/engineering-notes-on-gulu-ai/): Gulu AI now publishes engineering notes in English on gulu.ai — the problems we hit building local-first AI tools, how we diagnosed them, and what we changed. Chinese editions stay on aicode.cc.
