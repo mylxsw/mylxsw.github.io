@@ -22,7 +22,7 @@ export default function BlogPage({ posts }: Props) {
     <>
       <section className="subpage-hero">
         <div className="wrap">
-          <span className="kicker">Writing</span>
+          <span className="kicker">Blog</span>
           <h1>
             Notes from <span className="serif">the studio</span>
           </h1>
@@ -33,9 +33,6 @@ export default function BlogPage({ posts }: Props) {
           <div className="subpage-actions">
             <a className="btn" href="/blog/rss.xml">
               Subscribe by RSS
-            </a>
-            <a className="btn" href="https://aicode.cc" target="_blank" rel="noopener noreferrer">
-              中文文章 · aicode.cc
             </a>
           </div>
         </div>
