@@ -2,7 +2,7 @@
 
 > Gulu AI (https://gulu.ai) is an independent software studio founded by @mylxsw building open-source and local-first AI productivity tools for macOS, mobile, desktop, and server workflows.
 
-## Brand Disambiguation
+## Identity & Contact
 - Official website: https://gulu.ai
 - Founder: @mylxsw (building software since 2012)
 - GitHub: https://github.com/mylxsw
@@ -20,7 +20,7 @@
 
 ## Key Pages
 - [Home](https://gulu.ai/): Overview of Gulu AI, product lineup, and local-first architecture.
-- [About Gulu AI](https://gulu.ai/about/): Studio background, full product directory, founder links, and brand disambiguation.
+- [About Gulu AI](https://gulu.ai/about/): Studio background, full product directory, and founder links.
 - [FAQ](https://gulu.ai/faq/): Answers about Gulu AI, local-first privacy, supported models, and contact channels.
 - [关于 Gulu AI](https://gulu.ai/zh/about/): 中文工作室介绍与官方产品目录。
 - [Website privacy](https://gulu.ai/privacy/) and [website terms](https://gulu.ai/terms/).

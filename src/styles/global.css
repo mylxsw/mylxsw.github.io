@@ -31,6 +31,9 @@ body {
   overflow-x: hidden;
 }
 a { color: inherit; text-decoration: none; }
+/* Short pages must still push the footer to the bottom of the viewport. */
+#root { display: flex; flex-direction: column; min-height: 100vh; }
+#root > main { flex: 1; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 10px; }
 h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: -0.035em; line-height: 1.04; text-wrap: balance; }
 p { margin: 0; }

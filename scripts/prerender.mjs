@@ -231,7 +231,7 @@ const routes = [
     outFile: path.join(outDir, 'about', 'index.html'),
     title: 'About Gulu AI — Independent Local-First AI Studio by @mylxsw',
     description:
-      'About Gulu AI (gulu.ai): official product lineup (Typeflux, Foliarc, Squirrel, AIdea, NowCoiner, PloyS3), founder @mylxsw, and brand disambiguation.',
+      'About Gulu AI (gulu.ai): official product lineup (Typeflux, Foliarc, Squirrel, AIdea, NowCoiner, PloyS3), founder @mylxsw, and official contact channels.',
     canonical: `${siteUrl}/about/`,
     robots: 'index, follow',
     jsonLd: {
