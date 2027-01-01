@@ -18,7 +18,7 @@ export default function BlogPostPage({ post, prev, next }: Props) {
           <nav className="post-crumbs" aria-label="Breadcrumb">
             <a href="/">Gulu AI</a>
             <span aria-hidden="true">/</span>
-            <a href="/blog/">Writing</a>
+            <a href="/blog/">Blog</a>
             <span aria-hidden="true">/</span>
             <span aria-current="page">{post.title}</span>
           </nav>
@@ -49,23 +49,6 @@ export default function BlogPostPage({ post, prev, next }: Props) {
           <div className="prose" dangerouslySetInnerHTML={{ __html: post.html }} />
 
           <div className="post-foot">
-            {post.chineseUrl ? (
-              <p className="note">
-                中文版本：
-                <a href={post.chineseUrl} target="_blank" rel="noopener noreferrer">
-                  在 aicode.cc 阅读
-                </a>
-              </p>
-            ) : (
-              <p className="note">
-                Chinese editions of our engineering notes are published on{' '}
-                <a href="https://aicode.cc" target="_blank" rel="noopener noreferrer">
-                  aicode.cc
-                </a>
-                .
-              </p>
-            )}
-
             {(prev || next) && (
               <div className="post-nav">
                 <div>
@@ -89,7 +72,7 @@ export default function BlogPostPage({ post, prev, next }: Props) {
 
             <div className="subpage-actions">
               <a className="btn btn-light" href="/blog/">
-                All writing <ArrowRight />
+                All posts <ArrowRight />
               </a>
               <a className="btn" href="/blog/rss.xml">
                 Subscribe by RSS

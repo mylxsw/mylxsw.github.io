@@ -16,7 +16,7 @@ const { render, products, faqs, siteUrl, siteName, contactEmail, socialLinks } =
 const posts = publishedPosts()
 const postMetas = posts.map(({ html: _html, ...meta }) => meta)
 const blogFeed = {
-  title: `${siteName} — Writing`,
+  title: `${siteName} — Blog`,
   description: 'Engineering notes from Gulu AI on local-first and open-source AI tools.',
   language: 'en',
 }
@@ -160,7 +160,7 @@ const blogRoutes = [
   {
     pathname: '/blog',
     outFile: path.join(outDir, 'blog', 'index.html'),
-    title: 'Writing — Gulu AI | Engineering Notes on Local-First AI Tools',
+    title: 'Blog — Gulu AI | Engineering Notes on Local-First AI Tools',
     description:
       'Engineering notes from Gulu AI: local-first architecture, on-device models, macOS and mobile tooling, and what we learned shipping open-source AI products.',
     canonical: `${siteUrl}/blog/`,
@@ -173,7 +173,7 @@ const blogRoutes = [
         blogListNode,
         makeBreadcrumb([
           { name: 'Gulu AI', url: `${siteUrl}/` },
-          { name: 'Writing', url: `${siteUrl}/blog/` },
+          { name: 'Blog', url: `${siteUrl}/blog/` },
         ]),
       ],
     },
@@ -197,7 +197,7 @@ const blogRoutes = [
         blogPostingNode(post),
         makeBreadcrumb([
           { name: 'Gulu AI', url: `${siteUrl}/` },
-          { name: 'Writing', url: `${siteUrl}/blog/` },
+          { name: 'Blog', url: `${siteUrl}/blog/` },
           { name: post.title, url: `${siteUrl}/blog/${post.slug}/` },
         ]),
       ],
@@ -397,9 +397,9 @@ const llmsPosts = posts
   .join('\n')
 fs.writeFileSync(
   path.join(outDir, 'llms.txt'),
-  `${llmsSource.trimEnd()}\n\n## Writing (English)\n` +
+  `${llmsSource.trimEnd()}\n\n## Blog (English)\n` +
     `Gulu AI publishes engineering notes in English. Chinese editions are published on https://aicode.cc.\n\n` +
-    `- [All writing](${siteUrl}/blog/): index of Gulu AI engineering notes.\n` +
+    `- [Blog index](${siteUrl}/blog/): all Gulu AI engineering notes.\n` +
     `- [RSS feed](${siteUrl}/blog/rss.xml): Atom/RSS subscription for the same articles.\n` +
     `${llmsPosts}\n`,
   'utf8',

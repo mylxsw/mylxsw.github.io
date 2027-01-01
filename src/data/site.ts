@@ -2,12 +2,13 @@ export const siteUrl = 'https://gulu.ai'
 export const siteName = 'Gulu AI'
 export const founderHandle = '@mylxsw'
 
+// Homepage anchors first (one scroll journey), then the standalone pages by visitor intent.
+// FAQ stays in the footer only; it is a support page, not a reason to visit.
 export const navLinks = [
   { label: 'Products', href: '/#products' },
   { label: 'Platform', href: '/#platform' },
-  { label: 'About', href: '/about/' },
-  { label: 'FAQ', href: '/faq/' },
   { label: 'Blog', href: '/blog/' },
+  { label: 'About', href: '/about/' },
 ]
 
 export const modelProviders = [

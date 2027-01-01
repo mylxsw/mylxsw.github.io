@@ -293,11 +293,6 @@
   gap: 1.1rem;
 }
 
-.post-foot .note {
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-
 .post-nav {
   display: grid;
   grid-template-columns: 1fr 1fr;
