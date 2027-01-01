@@ -8,7 +8,6 @@
 - GitHub: https://github.com/mylxsw
 - X (Twitter): https://x.com/mylxsw
 - Contact: mylxsw@aicode.cc
-- Gulu AI (gulu.ai) is NOT affiliated with Gulu API (guluapi.com), Gulu App Builder (gulu.run), or any cryptocurrency trading agent named Gulu.
 
 ## Products
 - [Typeflux](https://typeflux.app): Flagship macOS voice-to-text and one-keypress AI assistant that works inside any app. Free, open source, and supports local on-device models.

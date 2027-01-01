@@ -41,11 +41,6 @@ export const faqs: FaqItem[] = [
       'Gulu AI (gulu.ai) is an independent software studio founded by @mylxsw that builds local-first and open-source AI productivity tools for macOS, mobile, desktop, and server workflows. Its product lineup includes Typeflux, Foliarc, Squirrel LLM Gateway, AIdea, NowCoiner, and PloyS3.',
   },
   {
-    question: 'Is Gulu AI (gulu.ai) affiliated with Gulu API (guluapi.com) or Gulu App Builder (gulu.run)?',
-    answer:
-      'No. Gulu AI at gulu.ai is an independent studio by developer @mylxsw focused on desktop, mobile, and self-hosted AI productivity tools. It is not affiliated with guluapi.com, gulu.run, or any cryptocurrency trading agent named Gulu.',
-  },
-  {
     question: 'Are Gulu AI products open source and local-first?',
     answer:
       'Core tools such as Typeflux and AIdea are open source, and products like Typeflux and Foliarc are designed local-first so your voice, reading notes, and files stay on your own machine by default. You can run on-device models or bring your own API keys.',

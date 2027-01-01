@@ -260,7 +260,7 @@ const routes = [
     outFile: path.join(outDir, 'faq', 'index.html'),
     title: 'FAQ — Gulu AI (gulu.ai)',
     description:
-      'Frequently asked questions about Gulu AI, Typeflux, Foliarc, Squirrel LLM Gateway, local-first privacy, supported models, and brand disambiguation.',
+      'Frequently asked questions about Gulu AI, Typeflux, Foliarc, Squirrel LLM Gateway, local-first privacy, supported models, and contact channels.',
     canonical: `${siteUrl}/faq/`,
     robots: 'index, follow',
     jsonLd: {

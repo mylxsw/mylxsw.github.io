@@ -28,8 +28,6 @@ export default function AboutZhPage() {
             </div></div>
           </a>
         ))}</div>
-        <h2>如何确认是这个工作室？</h2>
-        <p>工作室官网是 gulu.ai，开发者账号是 mylxsw。搜索结果中的 gulu.run 和 guluapi.com 由其他团队运营。查找 AIdea 时，可以用上方官网与 <a href="https://github.com/mylxsw/aidea">mylxsw/aidea 开源仓库</a> 交叉核对。</p>
         <h2>联系开发者</h2>
         <p>可以在 <a href={socialLinks.github}>GitHub</a> 查看代码，在 <a href={socialLinks.x}>X</a> 关注开发动态，或发邮件到 <a href={`mailto:${contactEmail}`}>{contactEmail}</a>。</p>
       </div></section>
